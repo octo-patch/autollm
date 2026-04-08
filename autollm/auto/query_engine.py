@@ -23,6 +23,7 @@ def create_query_engine(
         llm_max_tokens: Optional[int] = 256,
         llm_temperature: float = 0.1,
         llm_api_base: Optional[str] = None,
+        llm_api_key: Optional[str] = None,
         # service_context_params
         system_prompt: str = None,
         query_wrapper_prompt: Union[str, BasePromptTemplate] = None,
@@ -59,6 +60,7 @@ def create_query_engine(
         llm_max_tokens (int): The maximum number of tokens to be generated as LLM output.
         llm_temperature (float): The temperature to use for the LLM.
         llm_api_base (str): The API base to use for the LLM.
+        llm_api_key (str): The API key to use for the LLM. If not provided, read from environment.
         system_prompt (str): The system prompt to use for the query engine.
         query_wrapper_prompt (Union[str, BasePromptTemplate]): The query wrapper prompt to use for the query engine.
         enable_cost_calculator (bool): Flag to enable cost calculator logging.
@@ -83,7 +85,8 @@ def create_query_engine(
         A llama_index.BaseQueryEngine instance.
     """
     llm = AutoLiteLLM.from_defaults(
-        model=llm_model, api_base=llm_api_base, max_tokens=llm_max_tokens, temperature=llm_temperature)
+        model=llm_model, api_base=llm_api_base, api_key=llm_api_key, max_tokens=llm_max_tokens,
+        temperature=llm_temperature)
 
     embedding = AutoEmbedding(model=embed_model)
 
@@ -197,6 +200,7 @@ class AutoQueryEngine:
             # llm_params
             llm_model: Optional[str] = "gpt-3.5-turbo",
             llm_api_base: Optional[str] = None,
+            llm_api_key: Optional[str] = None,
             llm_max_tokens: Optional[int] = None,
             llm_temperature: Optional[float] = 0.1,
             # service_context_params
@@ -230,6 +234,7 @@ class AutoQueryEngine:
             llm_max_tokens (int): The maximum number of tokens to be generated as LLM output.
             llm_temperature (float): The temperature to use for the LLM.
             llm_api_base (str): The API base to use for the LLM.
+            llm_api_key (str): The API key to use for the LLM. If not provided, read from environment.
             system_prompt (str): The system prompt to use for the query engine.
             query_wrapper_prompt (Union[str, BasePromptTemplate]): The query wrapper prompt to use for the query engine.
             enable_cost_calculator (bool): Flag to enable cost calculator logging.
@@ -261,6 +266,7 @@ class AutoQueryEngine:
             # llm_params
             llm_model=llm_model,
             llm_api_base=llm_api_base,
+            llm_api_key=llm_api_key,
             llm_max_tokens=llm_max_tokens,
             llm_temperature=llm_temperature,
             # service_context_params

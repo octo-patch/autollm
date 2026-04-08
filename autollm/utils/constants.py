@@ -14,3 +14,11 @@ DEFAULT_PALM_MODEL = 'models/text-bison-001'
 DEFAULT_ANYSCALE_MODEL = 'meta-llama/Llama-2-70b-chat-hf'
 
 WEBPAGE_READER_TIMEOUT = 3
+
+# MiniMax provider constants
+MINIMAX_API_BASE = 'https://api.minimax.io/v1'
+MINIMAX_DEFAULT_MODEL = 'openai/MiniMax-M2.7'
+MINIMAX_MODELS = [
+    'openai/MiniMax-M2.7',
+    'openai/MiniMax-M2.7-highspeed',
+]
